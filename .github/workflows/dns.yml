@@ -31,6 +31,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: uv run yamllint .
+      - run: uv run python check_targets.py zones/*.yaml
       - run: uv run octodns-validate --config-file config/production.yaml
       - name: Plan
         run: |

@@ -3,6 +3,7 @@ config := "config/production.yaml"
 # Lint and validate the zone files (no credentials needed).
 check:
     uv run yamllint .
+    uv run python check_targets.py zones/*.yaml
     CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN:-unused} uv run octodns-validate --config-file {{config}}  # validate never calls Cloudflare
 
 # Show what a sync would change (needs CLOUDFLARE_API_TOKEN).
