@@ -8,7 +8,8 @@ DNS records for `bioconductor.org`, managed with [octoDNS](https://github.com/oc
 1. Edit `zones/bioconductor.org.yaml` on a branch and open a pull request.
 2. CI lints and validates the file and comments the plan, meaning the exact creates,
    updates and deletes Cloudflare will see.
-3. After review, merge. CI applies the plan to Cloudflare.
+3. Two approvals from the code owners (lshep, vjcitn, jwokaty, seandavi) are
+   required, then merge. CI applies the plan to Cloudflare.
 
 Example record:
 
