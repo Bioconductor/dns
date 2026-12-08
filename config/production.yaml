@@ -1,0 +1,23 @@
+# octoDNS config. zones/*.yaml is the source of truth; Cloudflare is the target.
+manager:
+  plan_outputs:
+    markdown:
+      class: octodns.provider.plan.PlanMarkdown
+
+providers:
+  config:
+    class: octodns.provider.yaml.YamlProvider
+    directory: ./zones
+    enforce_order: true
+  cloudflare:
+    class: octodns_cloudflare.CloudflareProvider
+    token: env/CLOUDFLARE_API_TOKEN
+    # DNS records only; page rules are not managed here.
+    pagerules: false
+
+zones:
+  bioconductor.org.:
+    sources:
+      - config
+    targets:
+      - cloudflare

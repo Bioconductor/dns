@@ -1,0 +1,11 @@
+[project]
+name = "bioconductor-dns"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "octodns>=1.22.0",
+    "octodns-cloudflare>=2.0.1",
+    "yamllint>=1.38.0",
+]

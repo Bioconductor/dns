@@ -1,0 +1,6 @@
+extends: default
+rules:
+  line-length: disable        # TXT/DKIM values are long
+  document-start: disable
+  truthy: {check-keys: false}
+  indentation: {indent-sequences: whatever}  # match octodns-dump output
