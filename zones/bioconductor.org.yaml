@@ -355,6 +355,15 @@ courses:
   ttl: 60
   type: A
   value: 52.54.47.64
+dev:
+  octodns:
+    cloudflare:
+      auto-ttl: true
+      comment: Standalone site dev environment; route dev.bioconductor.org/* -> bioc-site-dev. Cloudflare-only.
+      proxied: true
+  ttl: 300
+  type: CNAME
+  value: bioconductor.org.
 dev.status:
   ttl: 300
   type: CNAME
