@@ -356,14 +356,15 @@ courses:
   type: A
   value: 52.54.47.64
 dev:
+  # Owned by the bioc-site-dev Worker custom domain (read-only in Cloudflare); never edit here.
   octodns:
     cloudflare:
       auto-ttl: true
-      comment: Standalone site dev environment; route dev.bioconductor.org/* -> bioc-site-dev. Cloudflare-only.
       proxied: true
+    ignored: true
   ttl: 300
-  type: CNAME
-  value: bioconductor.org.
+  type: AAAA
+  value: '100::'
 dev.status:
   ttl: 300
   type: CNAME
