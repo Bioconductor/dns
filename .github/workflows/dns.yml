@@ -33,12 +33,17 @@ jobs:
       - run: uv run yamllint .
       - run: uv run python check_targets.py zones/*.yaml
       - run: uv run octodns-validate --config-file config/production.yaml
+      # Fork PRs get no secrets, so they can't read Cloudflare; their plan shows up on the merge's apply run.
+      - name: Skip plan on fork PRs
+        if: github.event.pull_request.head.repo.fork
+        run: echo "::notice::Fork PR, no Cloudflare token. Lint and validate passed; a maintainer reviews the diff and the plan runs on merge."
       - name: Plan
+        if: ${{ !github.event.pull_request.head.repo.fork }}
         run: |
           uv run octodns-sync --config-file config/production.yaml > plan.md
           cat plan.md >> "$GITHUB_STEP_SUMMARY"
       - name: Comment plan on PR
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && !github.event.pull_request.head.repo.fork
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
