@@ -541,6 +541,17 @@ rabbitmq:
   ttl: 300
   type: A
   value: 52.20.79.236
+registry:
+  # Owned by the bioc-registry-next Worker custom domain (read-only in Cloudflare); never edit here.
+  # seandavi/bioc-infrastructure#338
+  octodns:
+    cloudflare:
+      auto-ttl: true
+      proxied: true
+    ignored: true
+  ttl: 300
+  type: AAAA
+  value: '100::'
 reviewer:
   # Owned by a Worker custom domain (read-only in Cloudflare); never edit here.
   octodns:
