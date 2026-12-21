@@ -32,8 +32,9 @@ changes to the records.
    in the description what the record is for and who asked for it.
 2. CI lints and validates the file and comments the **plan**: the exact creates,
    updates and deletes Cloudflare will see. Read it; it is what will happen.
-3. Two approvals from the code owners (lshep, vjcitn, jwokaty, seandavi) are
-   required, then merge. CI applies the plan within a minute or two.
+3. One approval is required, then merge. Changes to `zones/bioconductor.org.yaml`
+   need it from a code owner (lshep, vjcitn, jwokaty, seandavi); other files take
+   any reviewer's approval. CI applies the plan within a minute or two.
 4. Check the result: `dig +short <name>.bioconductor.org` (add `TXT`, `MX`, etc. for
    other types). New records resolve right away. For changed records, resolvers may
    keep the old answer for up to the old TTL.
