@@ -554,7 +554,7 @@ reviewer:
 run.webr:
   ttl: 300
   type: A
-  value: 149.165.154.124
+  value: 149.165.152.155
 slack:
   ttl: 300
   type: A
@@ -590,7 +590,7 @@ training:
 webr:
   ttl: 300
   type: A
-  value: 149.165.154.124
+  value: 149.165.152.155
 workinggroups:
   ttl: 300
   type: CNAME
